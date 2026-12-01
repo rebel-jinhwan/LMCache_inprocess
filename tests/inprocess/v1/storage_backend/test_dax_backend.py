@@ -22,8 +22,8 @@ from lmcache.inprocess.v1.config import LMCacheEngineConfig
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.inprocess.v1.storage_backend.plugins.dax_backend import DaxBackend
+from lmcache.v1.common.kv_layer_groups import KVLayerGroupsManager
 from lmcache.v1.distributed.l2_adapters.dax.core import DaxCore
-from lmcache.v1.kv_layer_groups import KVLayerGroupsManager
 from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import AdHocMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryFormat,
@@ -31,7 +31,7 @@ from lmcache.v1.memory_management import (
 )
 import lmcache.inprocess.v1.storage_backend.plugins.dax_backend as dax_backend_module
 import lmcache.lmcache_native as lmcache_native
-import lmcache.utils as lmcache_utils
+import lmcache.v1.distributed.utils as lmcache_utils
 
 
 @pytest.fixture

@@ -8,7 +8,7 @@ import struct
 import torch
 
 # First Party
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryFormat
 from lmcache.v1.protocol import DTYPE_TO_INT, INT_TO_DTYPE
 

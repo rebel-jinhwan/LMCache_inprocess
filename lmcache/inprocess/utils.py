@@ -11,7 +11,10 @@ from typing import Any, List, Optional, Union
 import torch
 
 # First Party
-from lmcache.utils import STR_DTYPE_TO_TORCH_DTYPE, TORCH_DTYPE_TO_STR_DTYPE
+from lmcache.v1.distributed.utils import (
+    STR_DTYPE_TO_TORCH_DTYPE,
+    TORCH_DTYPE_TO_STR_DTYPE,
+)
 
 
 def parse_cache_key(key_str: str) -> Union[CacheEngineKey, LayerCacheEngineKey]:

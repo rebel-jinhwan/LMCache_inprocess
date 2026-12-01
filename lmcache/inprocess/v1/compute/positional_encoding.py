@@ -8,7 +8,7 @@ import torch
 
 # First Party
 from lmcache import device_ops, torch_device_type
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

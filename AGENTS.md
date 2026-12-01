@@ -16,7 +16,12 @@
   present.
 - Record every imported upstream snapshot in `UPSTREAM_REVISION` and keep its
   dependency lower bound synchronized with the first compatible LMCache
-  release.
+  release. While that release `X.Y.Z` exists only as release candidates, write
+  the bound as `X.Y.Z.dev0`: nightly wheels are versioned `X.Y.Z.devN`, which
+  PEP 440 sorts below `X.Y.Zrc1`, so an `rc` bound makes pip replace a nightly
+  with the latest release candidate. Once `X.Y.Z` is final, use `>=X.Y.Z`; any
+  pre-release bound makes installers prefer newer release candidates over
+  final releases.
 - `UPSTREAM_REVISION` is a key/value manifest; CI installers must read the
   `revision=<40-character-sha>` entry rather than treating its first line as
   the revision.

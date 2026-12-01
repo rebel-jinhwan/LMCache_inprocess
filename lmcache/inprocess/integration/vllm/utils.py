@@ -21,7 +21,7 @@ from lmcache.integration.vllm.utils import (
     mla_enabled,
     vllm_layout_hints,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # Third Party

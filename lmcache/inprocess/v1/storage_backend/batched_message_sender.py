@@ -13,7 +13,7 @@ from lmcache.inprocess.v1.cache_controller.message import (
 )
 from lmcache.inprocess.v1.config import LMCacheEngineConfig
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party

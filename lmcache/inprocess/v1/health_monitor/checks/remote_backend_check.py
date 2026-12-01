@@ -33,7 +33,7 @@ from lmcache.inprocess.v1.storage_backend.connector import InstrumentedRemoteCon
 from lmcache.inprocess.v1.storage_backend.connector.audit_connector import (
     AuditConnector,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party

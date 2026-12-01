@@ -12,7 +12,7 @@ import torch
 
 # First Party
 from lmcache.inprocess.v1.internal_api_server.api_server import app
-from lmcache.utils import compress_slot_mapping
+from lmcache.v1.distributed.utils import compress_slot_mapping
 
 
 class TestKVCacheCheckAPI:

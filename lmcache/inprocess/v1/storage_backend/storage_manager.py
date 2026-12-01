@@ -35,11 +35,9 @@ from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     StorageBackendInterface,
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
-from lmcache.logging import init_logger
-from lmcache.utils import (
-    _lmcache_nvtx_annotate,
-    start_loop_in_thread_with_exceptions,
-)
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import _lmcache_nvtx_annotate
+from lmcache.v1.distributed.utils import start_loop_in_thread_with_exceptions
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,

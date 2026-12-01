@@ -29,7 +29,7 @@ from lmcache.inprocess.v1.config_base import (
     load_config_with_overrides,
     validate_and_set_config_value,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

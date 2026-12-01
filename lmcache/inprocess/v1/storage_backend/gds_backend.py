@@ -34,11 +34,9 @@ from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     AllocatorBackendInterface,
 )
 from lmcache.inprocess.v1.storage_backend.path_sharder import PathSharder
-from lmcache.logging import init_logger
-from lmcache.utils import (
-    DiskCacheMetadata,
-    _lmcache_nvtx_annotate,
-)
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import _lmcache_nvtx_annotate
+from lmcache.v1.distributed.utils import DiskCacheMetadata
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,

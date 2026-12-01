@@ -14,7 +14,7 @@ from lmcache.inprocess.v1.compute.blend.metadata import (
 )
 from lmcache.inprocess.v1.compute.models.utils import infer_model_from_vllm
 from lmcache.inprocess.v1.config import LMCacheEngineConfig
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

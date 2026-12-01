@@ -29,7 +29,7 @@ from lmcache.inprocess.v1.rpc_utils import (
     get_zmq_socket,
     get_zmq_socket_with_timeout,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 # Local
 from .config import ZMQBenchmarkConfig

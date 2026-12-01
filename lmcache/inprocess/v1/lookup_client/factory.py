@@ -25,7 +25,7 @@ from lmcache.inprocess.v1.rpc.zmq_transport import (
     ZmqRouterServerTransport,
 )
 from lmcache.inprocess.v1.rpc_utils import get_zmq_rpc_path_lmcache
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party

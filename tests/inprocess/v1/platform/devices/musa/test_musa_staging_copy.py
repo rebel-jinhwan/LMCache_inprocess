@@ -16,7 +16,6 @@ from lmcache.inprocess.v1.gpu_connector.musa_connectors import (
     VLLMPagedMemLayerwiseMUSAConnector,
     VLLMPagedMemMUSAConnectorV2,
 )
-from lmcache.v1.gpu_connector.kv_format.detectors import vllm as vllm_detector
 from lmcache.v1.memory_allocators.lazy_memory_allocator import LazyMemoryAllocator
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj
 from tests.v1.platform.devices.musa.staging_copy_utils import FakeMemoryObj
@@ -110,7 +109,6 @@ def test_non_layerwise_musa_connector_splits_lazy_copies(
     num_tokens = 80
     _, segment_sizes = _install_cpu_musa_transfer_shims(monkeypatch)
     monkeypatch.setattr(LazyMemoryAllocator, "PIN_CHUNK_SIZE", chunk_size)
-    monkeypatch.setattr(vllm_detector, "torch_device_type", "musa")
 
     connector = VLLMPagedMemMUSAConnectorV2()
 

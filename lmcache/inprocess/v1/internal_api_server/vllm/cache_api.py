@@ -14,8 +14,8 @@ import torch
 
 # First Party
 from lmcache.inprocess.v1.cache_engine import LMCacheEngine
-from lmcache.logging import init_logger
-from lmcache.utils import (
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.distributed.utils import (
     compress_slot_mapping,
     parse_mixed_slot_mapping,
 )

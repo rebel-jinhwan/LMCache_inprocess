@@ -19,11 +19,11 @@ vLLM imports the connector from the lmcache package and wraps it in `vllm/distri
         LMCacheConnectorV1Impl,
     )
 
-This means that any updates to LMCache connector need to be synced/updated in the upstream vLLM. 
+This means that any updates to LMCache connector need to be synced/updated in the upstream vLLM.
 
-Example usage of vLLM upstream connector: 
+Example usage of vLLM upstream connector:
 
-**Pythonic Transfer Config:** 
+**Pythonic Transfer Config:**
 
 .. code-block:: python
 
@@ -33,7 +33,7 @@ Example usage of vLLM upstream connector:
         kv_role="kv_both",
     )
 
-**Command Line Transfer Configs:** 
+**Command Line Transfer Configs:**
 
 .. code-block:: bash
 
@@ -44,15 +44,16 @@ Example usage of vLLM upstream connector:
 Dynamic Connector:
 ~~~~~~~~~~~~~~~~~~
 
-`In June 2025 <https://github.com/vllm-project/vllm/pull/18142>`_, vLLM supports dynamic loading of KV connector implementations so we can directly reference connectors from the LMCache package without having to update vLLM. 
+`In June 2025 <https://github.com/vllm-project/vllm/pull/18142>`_, vLLM supports dynamic loading of KV connector implementations so we can directly reference connectors from the LMCache package without having to update vLLM.
 
-Example usage of dynamic connector from LMCache: 
+Example usage of dynamic connector from LMCache:
 
-The canonical dynamic connector path is under ``lmcache.inprocess``. The old
-``lmcache.integration.vllm.lmcache_connector_v1`` path remains available for
-compatibility with existing configurations.
+The dynamic connector path is under ``lmcache.inprocess``. LMCache v0.5.9
+removed the old ``lmcache.integration.vllm.lmcache_connector_v1`` path, so
+configurations that still reference it must switch to
+``lmcache.inprocess.integration.vllm.lmcache_connector_v1``.
 
-**Pythonic Transfer Config:** 
+**Pythonic Transfer Config:**
 
 .. code-block:: python
 
@@ -63,7 +64,7 @@ compatibility with existing configurations.
         kv_connector_module_path="lmcache.inprocess.integration.vllm.lmcache_connector_v1",
     )
 
-**Command Line Transfer Config:** 
+**Command Line Transfer Config:**
 
 .. code-block:: bash
 
@@ -71,7 +72,6 @@ compatibility with existing configurations.
         --kv-transfer-config \
         '{"kv_connector":"LMCacheConnectorV1Dynamic","kv_role":"kv_both","kv_connector_module_path":"lmcache.inprocess.integration.vllm.lmcache_connector_v1"}'
 
-This allows LMCache to modify/develop connectors and quickly plug-and-play. 
+This allows LMCache to modify/develop connectors and quickly plug-and-play.
 
-Any custom adapters will be documented here in the future as well as possible deprecations to the upstream connector. 
-
+Any custom adapters will be documented here in the future as well as possible deprecations to the upstream connector.

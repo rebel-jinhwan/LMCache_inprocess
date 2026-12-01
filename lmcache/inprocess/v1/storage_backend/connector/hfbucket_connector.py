@@ -18,7 +18,7 @@ import time
 from lmcache.inprocess.v1.storage_backend.connector.base_connector import (
     RemoteConnector,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.distributed.l2_adapters.hfbucket_client import (
     HFBucketClient,
     HFBucketClientInterface,

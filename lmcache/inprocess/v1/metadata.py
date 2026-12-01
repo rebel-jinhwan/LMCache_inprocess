@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING, Optional
 import torch
 
 # First Party
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party
-    from lmcache.v1.kv_layer_groups import KVLayerGroupsManager
+    from lmcache.v1.common.kv_layer_groups import KVLayerGroupsManager
 
 logger = init_logger(__name__)
 

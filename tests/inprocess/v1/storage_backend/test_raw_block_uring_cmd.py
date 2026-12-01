@@ -23,7 +23,7 @@ from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.inprocess.v1.storage_backend.plugins.rust_raw_block_backend import (
     RustRawBlockBackend,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.distributed.l2_adapters.raw_block.core import (
     RawBlockCore,
 )

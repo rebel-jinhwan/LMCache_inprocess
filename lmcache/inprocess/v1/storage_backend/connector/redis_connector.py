@@ -21,7 +21,7 @@ from lmcache.inprocess.v1.storage_backend.job_executor.pq_executor import (
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.inprocess.v1.storage_backend.native_clients.resp_client import RESPClient
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryObj
 
 logger = init_logger(__name__)

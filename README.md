@@ -12,15 +12,26 @@ vLLM's connector imports that canonical path. The implementation remains under
 
 The source snapshot is synchronized through LMCache `dev` commit
 [`05fdc2013b41484f0d834ec2d30b019fd426a56c`](https://github.com/LMCache/LMCache/commit/05fdc2013b41484f0d834ec2d30b019fd426a56c).
-The exact source revision is also recorded in [`UPSTREAM_REVISION`](UPSTREAM_REVISION).
+[`UPSTREAM_REVISION`](UPSTREAM_REVISION) records the LMCache revision that CI and
+the accelerator pipelines install and test against.
 
 ## Install
 
 Install a compatible LMCache build first, then this package:
 
 ```bash
-python -m pip install 'lmcache>=0.5.7rc3'
+python -m pip install 'lmcache>=0.5.9.dev0'
 python -m pip install lmcache_inprocess
+```
+
+To run on the rolling LMCache nightly CUDA 13.0 wheels instead of a release:
+
+```bash
+uv pip install lmcache --pre \
+  --extra-index-url https://download.pytorch.org/whl/cu130 \
+  --find-links https://github.com/LMCache/LMCache/releases/expanded_assets/nightly \
+  --index-strategy unsafe-best-match
+uv pip install lmcache_inprocess
 ```
 
 For development against LMCache `dev`:
@@ -42,7 +53,9 @@ operations; CPU validation uses `NO_GPU_EXT=1`.
 - Import namespace: `lmcache.inprocess`
 - Compatibility imports: `lmcache.integration.vllm.vllm_v1_adapter` and
   `lmcache.integration.tensorrt_llm.tensorrt_adapter`
-- Base dependency: `lmcache>=0.5.7rc3`
+- Base dependency: `lmcache>=0.5.9.dev0` (LMCache v0.5.9rc1 or later, or a
+  nightly `0.5.9.devN` wheel; v0.5.8 and earlier use the old shared-module
+  layout and are not supported)
 - Python: 3.10 through 3.14
 - Supported source of shared native extensions: the installed `lmcache` package
 

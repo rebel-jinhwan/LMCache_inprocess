@@ -18,7 +18,7 @@ from lmcache.inprocess.v1.gpu_connector.xpu_connectors import (
     VLLMPagedMemXPUConnectorV3,
 )
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
-from lmcache.v1.gpu_connector.utils import get_dtype
+from lmcache.v1.common.utils import get_dtype
 from lmcache.v1.memory_allocators.gpu_memory_allocator import GPUMemoryAllocator
 from lmcache.v1.memory_allocators.paged_tensor_memory_allocator import (
     PagedTensorMemoryAllocator,
@@ -807,7 +807,7 @@ def test_vllm_paged_connector_v2_to_gpu_bench(benchmark):
 
 def _create_metadata(use_mla, kv_caches, engine_kv_format):
     # First Party
-    from lmcache.v1.kv_layer_groups import KVLayerGroupsManager
+    from lmcache.v1.common.kv_layer_groups import KVLayerGroupsManager
 
     num_heads = 1 if use_mla else 8
     metadata = LMCacheMetadata(

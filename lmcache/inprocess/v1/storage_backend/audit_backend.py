@@ -9,7 +9,7 @@ from lmcache.inprocess.utils import CacheEngineKey
 from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     StorageBackendInterface,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryObj
 
 logger = init_logger(__name__)

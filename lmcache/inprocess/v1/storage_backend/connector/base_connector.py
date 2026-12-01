@@ -16,7 +16,7 @@ from lmcache.inprocess.v1.protocol import (
     init_remote_metadata_info,
 )
 from lmcache.integration.vllm.utils import get_size_bytes
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj
 
 logger = init_logger(__name__)

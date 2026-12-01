@@ -17,7 +17,7 @@ from lmcache.inprocess.v1.health_monitor.constants import (
     DEFAULT_PING_INTERVAL,
     PING_INTERVAL_CONFIG_KEY,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party
@@ -108,7 +108,7 @@ class BaseServiceFactory(ABC):
         """
         # First Party
         from lmcache.inprocess.observability import PrometheusLogger
-        from lmcache.v1.periodic_thread import (
+        from lmcache.v1.common.periodic_thread import (
             PeriodicThreadRegistry,
             ThreadLevel,
         )

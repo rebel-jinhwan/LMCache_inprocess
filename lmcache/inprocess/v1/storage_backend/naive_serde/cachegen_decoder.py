@@ -20,8 +20,8 @@ from lmcache.inprocess.v1.storage_backend.naive_serde.cachegen_basics import (
     CacheGenConfig,
 )
 from lmcache.inprocess.v1.storage_backend.naive_serde.serde import Deserializer
-from lmcache.logging import init_logger
-from lmcache.utils import _lmcache_nvtx_annotate
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import _lmcache_nvtx_annotate
 from lmcache.v1.memory_management import (
     BytesBufferMemoryObj,
     MemoryFormat,

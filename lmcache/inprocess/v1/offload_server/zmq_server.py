@@ -45,7 +45,7 @@ class ZMQOffloadServer(OffloadServerInterface):
 
         def process_request():
             # First Party
-            from lmcache.logging import init_logger
+            from lmcache.v1.common.logging import init_logger
 
             logger = init_logger(__name__)
 
@@ -91,7 +91,7 @@ class ZMQOffloadServer(OffloadServerInterface):
 
     def close(self) -> None:
         # First Party
-        from lmcache.logging import init_logger
+        from lmcache.v1.common.logging import init_logger
 
         logger = init_logger(__name__)
 

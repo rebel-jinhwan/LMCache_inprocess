@@ -30,10 +30,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    # This repository was split from LMCache after v0.5.7rc3.  Keep the
-    # lower bound explicit because the in-process modules use shared APIs
-    # introduced on that release line.
-    "lmcache>=0.5.7rc3",
+    "lmcache>=0.5.9.dev0",
 ]
 
 [project.scripts]

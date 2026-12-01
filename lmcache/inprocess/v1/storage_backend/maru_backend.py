@@ -21,7 +21,7 @@ from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     AllocatorBackendInterface,
 )
 from lmcache.integration.vllm.utils import get_size_bytes
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import (
     MemoryAllocatorInterface,
     MemoryFormat,

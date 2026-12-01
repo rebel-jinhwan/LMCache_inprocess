@@ -29,7 +29,7 @@ from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.inprocess.v1.storage_backend.p2p_backend import P2PBackend
 from lmcache.inprocess.v1.transfer_channel.transfer_utils import P2PInitSideRetMsg
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryFormat
 from tests.inprocess.utils import get_available_ports
 

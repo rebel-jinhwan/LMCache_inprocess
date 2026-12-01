@@ -131,7 +131,7 @@ def create_test_key(key_id: int = 0) -> CacheEngineKey:
 def async_loop():
     loop = asyncio.new_event_loop()
     # First Party
-    from lmcache.utils import start_loop_in_thread_with_exceptions
+    from lmcache.v1.distributed.utils import start_loop_in_thread_with_exceptions
 
     thread = threading.Thread(
         target=start_loop_in_thread_with_exceptions,

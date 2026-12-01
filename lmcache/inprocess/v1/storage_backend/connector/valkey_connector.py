@@ -45,7 +45,7 @@ from lmcache.inprocess.v1.storage_backend.job_executor.pq_executor import (
     AsyncPQExecutor,
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.distributed.l2_adapters.valkey.worker_pool import (
     DEFAULT_CONNECTION_TIMEOUT_SECS,
     DEFAULT_REQUEST_TIMEOUT_SECS,

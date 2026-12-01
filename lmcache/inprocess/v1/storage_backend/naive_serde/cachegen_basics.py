@@ -10,7 +10,7 @@ from transformers import AutoConfig
 from lmcache.inprocess.v1.storage_backend.legacy_serde.cachegen_basics import (
     QuantizationSpec,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

@@ -16,12 +16,12 @@ from lmcache.inprocess.v1.storage_backend.job_executor.pq_executor import (
     AsyncPQExecutor,
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
-from lmcache.logging import init_logger
-from lmcache.utils import TTLCache
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.distributed.l2_adapters.bigtable_config import BigtablePluginConfig
 from lmcache.v1.distributed.l2_adapters.bigtable_sharder import (
     BigtablePayloadSharder,
 )
+from lmcache.v1.distributed.utils import TTLCache
 from lmcache.v1.memory_management import MemoryObj
 
 # Local

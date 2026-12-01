@@ -35,9 +35,9 @@ from lmcache.inprocess.v1.config import LMCacheEngineConfig
 from lmcache.inprocess.v1.config_base import parse_command_line_extra_params
 from lmcache.inprocess.v1.gpu_connector import CreateGPUConnector
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
-from lmcache.logging import init_logger
 from lmcache.utils import EngineType
-from lmcache.v1.kv_layer_groups import DEFAULT_LAYER_NAME_PREFIX
+from lmcache.v1.common.kv_layer_groups import DEFAULT_LAYER_NAME_PREFIX
+from lmcache.v1.common.logging import init_logger
 
 # Third Party - Platform detection
 try:

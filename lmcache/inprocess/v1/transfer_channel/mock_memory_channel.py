@@ -8,7 +8,7 @@ import torch
 
 # First Party
 from lmcache.inprocess.v1.transfer_channel.py_socket_channel import PySocketChannel
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryObj
 
 logger = init_logger(__name__)

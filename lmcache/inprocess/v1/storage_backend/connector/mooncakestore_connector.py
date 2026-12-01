@@ -18,7 +18,7 @@ from lmcache.inprocess.v1.storage_backend.connector.base_connector import (
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.inprocess.v1.system_detection import NUMADetector
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_management import MemoryObj
 
 logger = init_logger(__name__)

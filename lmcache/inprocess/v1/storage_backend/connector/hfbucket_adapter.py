@@ -13,7 +13,7 @@ from lmcache.inprocess.v1.storage_backend.connector.hfbucket_connector import (
     HFBucketConnector,
     resolve_hfbucket_connector_config,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

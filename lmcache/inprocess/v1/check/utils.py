@@ -16,7 +16,7 @@ from lmcache.inprocess.utils import CacheEngineKey
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.inprocess.v1.storage_backend.remote_backend import RemoteBackend
 from lmcache.inprocess.v1.storage_backend.storage_manager import StorageManager
-from lmcache.v1.kv_layer_groups import DTYPE_MAP
+from lmcache.v1.common.kv_layer_groups import DTYPE_MAP
 
 # Import from lmcache with absolute paths
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj

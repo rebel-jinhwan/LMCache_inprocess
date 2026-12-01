@@ -48,13 +48,9 @@ from lmcache.inprocess.v1.token_database import (
     SegmentTokenDatabase,
     TokenDatabase,
 )
-from lmcache.logging import init_logger
-from lmcache.utils import (
-    CacheStoreEvent,
-    _lmcache_nvtx_annotate,
-    compress_slot_mapping,
-    convert_tokens_to_list,
-)
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import CacheStoreEvent, _lmcache_nvtx_annotate
+from lmcache.v1.distributed.utils import compress_slot_mapping, convert_tokens_to_list
 from lmcache.v1.memory_allocators.mixed_memory_allocator import MixedMemoryAllocator
 from lmcache.v1.memory_allocators.paged_tensor_memory_allocator import (
     PagedTensorMemoryAllocator,

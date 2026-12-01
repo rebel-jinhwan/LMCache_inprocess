@@ -14,15 +14,15 @@ from lmcache.inprocess.v1.health_monitor.constants import (
     DEFAULT_PING_INTERVAL,
     FallbackPolicy,
 )
-from lmcache.logging import init_logger
-from lmcache.v1.exceptions import IrrecoverableException
-from lmcache.v1.periodic_thread import (
+from lmcache.v1.common.errors import IrrecoverableException
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.periodic_thread import (
     PeriodicThread,
     PeriodicThreadRegistry,
     ThreadLevel,
     ThreadRunSummary,
 )
-from lmcache.v1.utils.subclass_discovery import discover_subclasses
+from lmcache.v1.common.subclass_discovery import discover_subclasses
 
 if TYPE_CHECKING:
     # First Party

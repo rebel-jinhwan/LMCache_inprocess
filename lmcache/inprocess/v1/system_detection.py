@@ -9,7 +9,7 @@ import psutil
 # First Party
 from lmcache import torch_dev
 from lmcache.inprocess.v1.config import LMCacheEngineConfig
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.system_detection import NUMAMapping
 
 

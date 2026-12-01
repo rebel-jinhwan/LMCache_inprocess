@@ -35,7 +35,7 @@ from lmcache.inprocess.v1.cache_controller.message import (  # noqa: E501
     PinRetMsg,
     PinWorkerMsg,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

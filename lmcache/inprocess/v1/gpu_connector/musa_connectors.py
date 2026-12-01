@@ -11,51 +11,24 @@ from lmcache.inprocess.v1.gpu_connector.gpu_connectors import (
     GPUConnectorInterface,
     VLLMPagedMemGPUConnectorV2,
 )
-from lmcache.logging import init_logger
 from lmcache.utils import EngineType
-
-try:
-    # First Party
-    from lmcache.v1.gpu_connector.kv_format import get_spec_class
-    from lmcache.v1.gpu_connector.utils import (
-        DiscoverableKVCache,
-        LayoutHints,
-        _get_head_size_view,
-        _split_token2d_kv,
-        get_block_size,
-        get_dtype,
-        get_head_size,
-        get_hidden_dim_size,
-        get_num_blocks,
-        get_num_heads,
-        get_num_layers,
-        get_page_buffer_size,
-        normalize_kv_and_discover_format,
-    )
-except ModuleNotFoundError as exc:
-    if exc.name not in {
-        "lmcache.v1.gpu_connector.kv_format",
-        "lmcache.v1.gpu_connector.utils",
-    }:
-        raise
-    from lmcache.v1.common.kv_format import get_spec_class
-    from lmcache.v1.common.utils import (
-        DiscoverableKVCache,
-        LayoutHints,
-        _get_head_size_view,
-        _split_token2d_kv,
-        get_block_size,
-        get_dtype,
-        get_head_size,
-        get_hidden_dim_size,
-        get_num_blocks,
-        get_num_heads,
-        get_num_layers,
-        get_page_buffer_size,
-        normalize_kv_and_discover_format,
-    )
-
-# First Party
+from lmcache.v1.common.kv_format import get_spec_class
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import (
+    DiscoverableKVCache,
+    LayoutHints,
+    _get_head_size_view,
+    _split_token2d_kv,
+    get_block_size,
+    get_dtype,
+    get_head_size,
+    get_hidden_dim_size,
+    get_num_blocks,
+    get_num_heads,
+    get_num_layers,
+    get_page_buffer_size,
+    normalize_kv_and_discover_format,
+)
 from lmcache.v1.memory_allocators.gpu_memory_allocator import GPUMemoryAllocator
 from lmcache.v1.memory_allocators.lazy_memory_allocator import LazyMemoryAllocator
 from lmcache.v1.memory_management import (

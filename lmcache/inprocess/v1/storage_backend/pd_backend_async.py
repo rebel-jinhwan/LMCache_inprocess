@@ -31,8 +31,8 @@ from lmcache.inprocess.v1.storage_backend.abstract_backend import (
 from lmcache.inprocess.v1.transfer_channel import CreateTransferChannel
 from lmcache.inprocess.v1.transfer_channel.transfer_utils import get_correct_device
 from lmcache.integration.vllm.utils import get_size_bytes
-from lmcache.logging import init_logger
-from lmcache.utils import (
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.distributed.utils import (
     STR_DTYPE_TO_TORCH_DTYPE,
     TORCH_DTYPE_TO_STR_DTYPE,
 )

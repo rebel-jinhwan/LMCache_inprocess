@@ -19,7 +19,7 @@ from lmcache.inprocess.v1.config_base import _parse_local_disk
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.inprocess.v1.storage_backend.local_disk_backend import LocalDiskBackend
-from lmcache.utils import DiskCacheMetadata
+from lmcache.v1.distributed.utils import DiskCacheMetadata
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj
 
 

@@ -15,8 +15,8 @@ from lmcache.inprocess.v1.storage_backend.legacy_serde.cachegen_basics import (
     CacheGenGPUEncoderOutput,
 )
 from lmcache.inprocess.v1.storage_backend.legacy_serde.serde import Deserializer
-from lmcache.logging import init_logger
-from lmcache.utils import _lmcache_nvtx_annotate
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import _lmcache_nvtx_annotate
 import lmcache.inprocess.v1.storage_backend.legacy_serde.cachegen_basics as CGBasics
 
 logger = init_logger(__name__)

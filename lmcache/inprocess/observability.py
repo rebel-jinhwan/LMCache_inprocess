@@ -26,8 +26,8 @@ import prometheus_client
 
 # First Party
 from lmcache.inprocess.usage_telemetry.continuous import ContinuousUsageContext
-from lmcache.logging import init_logger
-from lmcache.utils import thread_safe
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.distributed.utils import thread_safe
 
 if TYPE_CHECKING:
     # First Party

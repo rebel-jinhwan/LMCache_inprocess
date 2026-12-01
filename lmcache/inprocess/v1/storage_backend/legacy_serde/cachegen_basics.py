@@ -10,8 +10,8 @@ from transformers import AutoConfig
 import torch
 
 # First Party
-from lmcache.logging import init_logger
-from lmcache.utils import _lmcache_nvtx_annotate
+from lmcache.v1.common.logging import init_logger
+from lmcache.v1.common.utils import _lmcache_nvtx_annotate
 
 logger = init_logger(__name__)
 

@@ -16,7 +16,7 @@ from lmcache.inprocess.v1.health_monitor.base import HealthCheck, HealthMonitor
 from lmcache.inprocess.v1.health_monitor.checks.remote_backend_check import (
     RemoteBackendHealthCheck,
 )
-from lmcache.v1.exceptions import IrrecoverableException
+from lmcache.v1.common.errors import IrrecoverableException
 
 # ============================================================================
 # Mock Classes

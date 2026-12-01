@@ -10,7 +10,7 @@ from fastapi import FastAPI
 import uvicorn
 
 # First Party
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 # Local
 from .api_registry import APIRegistry

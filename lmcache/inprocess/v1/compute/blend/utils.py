@@ -8,7 +8,7 @@ from torch import nn
 # First Party
 from lmcache.inprocess.v1.compute.blend.blender import LMCBlender
 from lmcache.inprocess.v1.compute.models.utils import VLLMModelTracker
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party

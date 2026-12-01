@@ -59,7 +59,7 @@ from lmcache.inprocess.v1.cache_controller.message import (  # noqa: E501
 )
 from lmcache.inprocess.v1.config_base import parse_command_line_extra_params
 from lmcache.inprocess.v1.internal_api_server.api_registry import APIRegistry
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

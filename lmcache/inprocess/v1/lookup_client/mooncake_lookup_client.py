@@ -14,7 +14,7 @@ from lmcache.inprocess.v1.storage_backend.connector.mooncakestore_connector impo
     MooncakeStoreConfig,
     setup_mooncake_store,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 logger = init_logger(__name__)
 

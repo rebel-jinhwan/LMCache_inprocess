@@ -43,7 +43,7 @@ from lmcache.inprocess.v1.storage_backend.plugins.rust_raw_block_backend import 
     RustRawBlockBackend,
 )
 from lmcache.inprocess.v1.storage_backend.remote_backend import RemoteBackend
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import AdHocMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryAllocatorInterface,

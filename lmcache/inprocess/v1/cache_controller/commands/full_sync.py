@@ -7,7 +7,7 @@ import asyncio
 
 # First Party
 from lmcache.inprocess.v1.cache_controller.commands.base import HeartbeatCommand
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 
 if TYPE_CHECKING:
     # First Party

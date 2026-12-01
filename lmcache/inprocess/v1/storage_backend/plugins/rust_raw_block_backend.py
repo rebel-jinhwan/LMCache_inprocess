@@ -11,19 +11,23 @@ import threading
 import time
 
 # First Party
+from lmcache.inprocess.utils import (
+    CacheEngineKey,
+    LayerCacheEngineKey,
+    parse_cache_key,
+)
 from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     AllocatorBackendInterface,
     StoragePluginInterface,
 )
-from lmcache.logging import init_logger
+from lmcache.v1.common.logging import init_logger
 from lmcache.v1.distributed.l2_adapters.raw_block import (
     DEFAULT_IOURING_QUEUE_DEPTH,
     RawBlockCore,
     RawBlockCoreConfig,
     RawBlockKeySpec,
-    decode_legacy_key,
-    encode_legacy_key,
     normalize_raw_block_io_engine,
+    object_key_slot_identity,
     round_up,
 )
 
@@ -32,7 +36,6 @@ if TYPE_CHECKING:
     from concurrent.futures import Future
 
     # First Party
-    from lmcache.inprocess.utils import CacheEngineKey
     from lmcache.v1.memory_management import MemoryObj
 
 logger = init_logger(__name__)
@@ -41,6 +44,28 @@ _DEFAULT_META_MAGIC = b"LMCIDX01"
 _DEFAULT_META_VERSION = 1
 
 TPRankKey = int | str
+
+
+def encode_legacy_key(key: CacheEngineKey | LayerCacheEngineKey) -> RawBlockKeySpec:
+    """Encode an in-process cache key for raw-block storage."""
+    encoded = key.to_string()
+    return RawBlockKeySpec(
+        encoded=encoded,
+        slot_identity=object_key_slot_identity(encoded),
+    )
+
+
+def decode_legacy_key(encoded: str) -> CacheEngineKey | LayerCacheEngineKey:
+    """Parse a key string produced by :func:`encode_legacy_key`."""
+    parsed = parse_cache_key(encoded)
+    if not isinstance(parsed, (CacheEngineKey, LayerCacheEngineKey)):
+        raise TypeError(
+            "parse_cache_key returned unsupported key type "
+            f"{type(parsed).__name__} for {encoded!r}"
+        )
+    return parsed
+
+
 PerTPDevicePaths = Mapping[TPRankKey, str]
 
 
@@ -139,10 +164,7 @@ class RustRawBlockBackend(StoragePluginInterface):
                     "extra_config['rust_raw_block.device_path'] is required"
                 )
 
-        self._core = RawBlockCore(
-            self._build_core_config(extra),
-            key_namespace="legacy",
-        )
+        self._core = RawBlockCore(self._build_core_config(extra))
         if self._core.io_engine == "io_uring":
             try:
                 self._core.register_io_buffers_from_allocator(
